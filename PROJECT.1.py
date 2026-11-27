@@ -4,7 +4,7 @@ import os
 SAVE_FILE= "player_data.json"
 # ====================== 1. CLASSES AND OBJECTS ==================
 class Player :
-    def _init_(self,name):
+    def __init__(self,name):
         self.name = name
         self.score=0
         self.inventory=[]
@@ -56,7 +56,7 @@ def divide(a,b): return a/b
 def guessing_game(player):
     """Loops + Conditions + Random + Using Objects"""
     print(f"\n--- Guessing Game for {player.name} ---")
-    secret_number = random.randit(1,20)
+    secret_number = random.randint(1,20)
     attempts = 0
     max_attempts = 5
     while attempts<max_attempts:     #LOOP
@@ -80,7 +80,7 @@ def guessing_game(player):
 # ======================= 4.File Handling ========================
 def save_player(player):
     data = {"name":player.name, "score":player.score,"inventory": player.inventory}
-    with open(SAVE_FILE, "W") as f:  #FILE I/O
+    with open(SAVE_FILE, "w") as f:  #FILE I/O
         json.dump(data,f)
     print("Game saved!")
 
@@ -95,7 +95,7 @@ def load_player():
         return player
     else:
         name = input("Enter your name:")
-        return Player()
+        return Player(name)
 # ====================== 5. MAIN MENU + LOOPS =====================
 def main():
     print("===== PYTHON PRACTICE ARCADE =====")
@@ -104,7 +104,7 @@ def main():
     while True: # MAIN LOOP
         print("\n1. Calculator")
         print("\n2.Guessing Game")
-        print("\n3.Show Stats")
+        print("\n3.Show Status")
         print("\n4.Save & Quit")
 
         choice = input("Choose:")
@@ -113,7 +113,7 @@ def main():
         if choice == '2':
             guessing_game(player)
         if choice == '3':
-            player.show_stats()
+            player.show_status()
         if choice == '4':
             save_player(player)
             print("Bye!")
