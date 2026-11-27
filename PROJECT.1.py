@@ -95,7 +95,7 @@ def load_player():
         return player
     else:
         name = input("Enter your name:")
-        return Player(name)
+        return Player()
 # ====================== 5. MAIN MENU + LOOPS =====================
 def main():
     print("===== PYTHON PRACTICE ARCADE =====")
