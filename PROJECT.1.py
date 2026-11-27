@@ -29,7 +29,7 @@ def calculator():
             op = input("Enter operator +,-,*,/ or 'q' to quit:")
             if op == 'q':
                 break
-            num2 = float(inout("Enter second number:"))
+            num2 = float(input("Enter second number:"))
 
              #Functions inside if/else
             if op == '+':
@@ -37,7 +37,7 @@ def calculator():
             elif op == '-':
                 result = subtract(num1,num2)
             elif op == '*':
-                result == multiply(num1,num2)
+                result = multiply(num1,num2)
             elif op == '/':
                 result = divide(num1,num2)
             else:
@@ -95,7 +95,7 @@ def load_player():
         return player
     else:
         name = input("Enter your name:")
-        return Player()
+        return Player(name)
 # ====================== 5. MAIN MENU + LOOPS =====================
 def main():
     print("===== PYTHON PRACTICE ARCADE =====")
@@ -115,7 +115,7 @@ def main():
         if choice == '3':
             player.show_stats()
         if choice == '4':
-            save-player(player)
+            save_player(player)
             print("Bye!")
             break
         else:
